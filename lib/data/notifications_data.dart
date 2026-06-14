@@ -1,0 +1,86 @@
+import '../models/notification_model.dart';
+
+List<NotificationModel> notifications = [
+  NotificationModel(
+    title: "Big Sale",
+    subtitle: "Up to 40% off on all chairs",
+    time: "2h ago",
+    type: "discount",
+    date: DateTime.now(),
+    isRead: false,
+  ),
+  NotificationModel(
+    title: "New Collection",
+    subtitle: "Modern wooden tables just arrived",
+    time: "3h ago",
+    type: "new",
+    date: DateTime.now(),
+    isRead: false,
+  ),
+  NotificationModel(
+    title: "Weekend Offer",
+    subtitle: "Buy 1 get 1 free on selected items",
+    time: "5h ago",
+    type: "offer",
+    date: DateTime.now(),
+    isRead: true,
+  ),
+  NotificationModel(
+    title: "Price Drop Alert",
+    subtitle: "Sofa set price reduced by 25%",
+    time: "6h ago",
+    type: "discount",
+    date: DateTime.now(),
+    isRead: false,
+  ),
+
+  NotificationModel(
+    title: "New Arrival",
+    subtitle: "Luxury bedroom sets added",
+    time: "1d ago",
+    type: "new",
+    date: DateTime.now().subtract(Duration(days: 1)),
+    isRead: true,
+  ),
+  NotificationModel(
+    title: "Flash Sale ⚡",
+    subtitle: "Limited time discount on lamps",
+    time: "1d ago",
+    type: "discount",
+    date: DateTime.now().subtract(const Duration(days: 1)),
+    isRead: false,
+  ),
+  NotificationModel(
+    title: "Special Offer",
+    subtitle: "Free delivery on orders above 100 dollar",
+    time: "1d ago",
+    type: "offer",
+    date: DateTime.now().subtract(const Duration(days: 1)),
+    isRead: true,
+  ),
+
+  NotificationModel(
+    title: "New Store Update",
+    subtitle: "We added 200+ new furniture items",
+    time: "2d ago",
+    type: "new",
+    date: DateTime.now().subtract(const Duration(days: 2)),
+    isRead: true,
+  ),
+  NotificationModel(
+    title: "Discount Week",
+    subtitle: "Mega sale starts now!",
+    time: "3d ago",
+    type: "discount",
+    date: DateTime.now().subtract(const Duration(days: 3)),
+    isRead: false,
+  ),
+  NotificationModel(
+    title: "Offer Extended",
+    subtitle: "Weekend deals extended for 2 more days",
+    time: "3d ago",
+    type: "offer",
+    date: DateTime.now().subtract(const Duration(days: 3)),
+    isRead: true,
+  ),
+];

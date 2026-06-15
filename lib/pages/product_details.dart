@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:furniture_app/models/product_model.dart';
+import 'package:furniture_app/providers/favorites_provider.dart';
 import 'package:furniture_app/providers/num_of_items.dart';
 import 'package:furniture_app/widgets/custom_Text.dart';
 import 'package:provider/provider.dart';
@@ -53,7 +54,13 @@ class _ProductDetailsState extends State<ProductDetails> {
                   shape: BoxShape.circle,
                   color: Colors.white
               ),
-              child: Icon(Icons.favorite_outline_outlined,color: Color(0xff416954),),
+              child: Consumer<FavoritesProvider>(
+                builder: (context, value, child) {
+                  return IconButton(onPressed: (){
+                    value.toggleFavorite(product);
+                  }, icon: value.isFavorite(product)?
+                  Icon(Icons.favorite,color: Color(0xff416954)): Icon(Icons.favorite_outline_outlined,color: Color(0xff416954),));
+              },)
             )
           ],
 

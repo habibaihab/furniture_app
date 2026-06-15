@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:furniture_app/pages/home.dart';
 import 'package:furniture_app/pages/onboarding.dart';
 import 'package:furniture_app/pages/product_details.dart';
+import 'package:furniture_app/providers/favorites_provider.dart';
 import 'package:furniture_app/providers/layout_provider.dart';
 import 'package:furniture_app/providers/num_of_items.dart';
 import 'package:furniture_app/widgets/layout_screen.dart';
@@ -15,6 +16,7 @@ void main() {
         providers: [
           ChangeNotifierProvider(create: (_)=>LayoutProvider(),),
           ChangeNotifierProvider(create: (_)=>NumOfItems(),),
+          ChangeNotifierProvider(create:(_)=> FavoritesProvider())
 
         ],
       child: MyApp(),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:furniture_app/pages/home.dart';
 import 'package:furniture_app/pages/onboarding.dart';
 import 'package:furniture_app/pages/product_details.dart';
+import 'package:furniture_app/providers/cart_provider.dart';
 import 'package:furniture_app/providers/favorites_provider.dart';
 import 'package:furniture_app/providers/layout_provider.dart';
 import 'package:furniture_app/providers/num_of_items.dart';
@@ -16,7 +17,8 @@ void main() {
         providers: [
           ChangeNotifierProvider(create: (_)=>LayoutProvider(),),
           ChangeNotifierProvider(create: (_)=>NumOfItems(),),
-          ChangeNotifierProvider(create:(_)=> FavoritesProvider())
+          ChangeNotifierProvider(create:(_)=> FavoritesProvider()),
+          ChangeNotifierProvider(create:(_)=> CartProvider()),
 
         ],
       child: MyApp(),
@@ -41,6 +43,7 @@ class MyApp extends StatelessWidget {
       routes:{
         "layout": (context) =>  LayoutScreen(),
         "productDetails": (context)=>ProductDetails(),
+        // "checkOut": (context)=>CheckO(),
       },
     );
   }

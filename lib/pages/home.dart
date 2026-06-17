@@ -30,8 +30,10 @@ class _HomeState extends State<Home> {
     return Scaffold(
       backgroundColor: Color(0xffF8F8F8),
       appBar: AppBar(
-        // backgroundColor: Colors.white,
-        elevation: 0,
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.black26,
+        elevation:4 ,
         title: CustomText(
           text: "Discover The Best\nFurniture.",
           fontSize: 20,

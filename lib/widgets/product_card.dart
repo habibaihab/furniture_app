@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 import '../models/product_model.dart';
+import '../providers/cart_provider.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
@@ -10,7 +12,9 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicWidth(
+    final cartProvider = context.watch<CartProvider>();
+    return Align(
+      alignment: Alignment.centerLeft,
       child: Card(
         shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(25)),
         color: Colors.white,
@@ -25,7 +29,8 @@ class ProductCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: 210,
+                  // width: 210,
+                  constraints: const BoxConstraints(maxWidth: 210),
                   height: 200,
                   decoration: BoxDecoration(
                       color: Color(0xffE3E3E3),
@@ -97,14 +102,28 @@ class ProductCard extends StatelessWidget {
                         fontSize: 16,
                         fontWeight: FontWeight.bold
                     ),),
-                    Container(
-                      width: 47,
-                      height: 47,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Color(0xff416954)
+                    SizedBox(width: 80,),
+                    GestureDetector(
+
+                      onTap: () {
+                        cartProvider.toggleToCart(product);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text("Added to cart"),
+                            backgroundColor: Colors.green,
+                            duration: Duration(milliseconds: 5),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: 47,
+                        height: 47,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Color(0xff416954)
+                        ),
+                        child: Icon( cartProvider.isInCart(product) ?Icons.check : Icons.add,color: Colors.white,),
                       ),
-                      child: Icon(Icons.add,color: Colors.white,),
                     )
 
                   ],
